@@ -1,0 +1,36 @@
+jQuery.noConflict();
+
+jQuery(document).ready(function(){
+ 
+ var imgArr = new Array( // relative paths of images
+		'grafika/spolocne-obrazky/sk/banner1.jpg',
+		'grafika/spolocne-obrazky/sk/banner2.jpg',
+		'grafika/spolocne-obrazky/sk/banner3.jpg',
+		'grafika/spolocne-obrazky/sk/banner4.jpg',
+		'grafika/spolocne-obrazky/sk/banner5.jpg',
+		'grafika/spolocne-obrazky/sk/banner6.jpg'
+	);
+ 
+ var preloadArr = new Array();
+				var i;
+				
+				/* preload images */
+				for(i=0; i < imgArr.length; i++){
+					preloadArr[i] = new Image();
+					preloadArr[i].src = imgArr[i];
+				}
+				
+				var currImg = 1;
+
+				
+          var intID = setInterval(changeImg, 1);
+
+				
+				
+				function changeImg(){
+					jQuery('#bannery').delay(7000).animate({opacity: 0}, 1000, function(){
+						jQuery(this).css('background','#000000 url(' + preloadArr[currImg++%preloadArr.length].src +') top center no-repeat');
+					}).animate({opacity: 1}, 1000);
+				}
+ 
+			});

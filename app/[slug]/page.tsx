@@ -14,6 +14,14 @@ const pages: Record<string, { title: string; description: string }> = {
     title: "Portfólio",
     description: "Hudba, nahrávky a zvukové projekty z Patt Production.",
   },
+  referencie: {
+    title: "Ukážky a referencie",
+    description: "Reklamné spoty, hudba, hovorené slovo a ďalšie realizácie Patt Production.",
+  },
+  produkcia: {
+    title: "Produkcia",
+    description: "Ľudia, skúsenosti a tvorivé spolupráce za Patt Production.",
+  },
   studio: {
     title: "Štúdio",
     description: "Priestor, posluch a zázemie pre profesionálny zvuk.",

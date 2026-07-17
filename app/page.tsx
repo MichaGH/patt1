@@ -1,9 +1,9 @@
-import { AboutSection } from "@/components/homepage/AboutSection";
-import { AudienceSection } from "@/components/homepage/AudienceSection";
+import { ClientRangeSection } from "@/components/homepage/ClientRangeSection";
 import { ContactSection } from "@/components/homepage/ContactSection";
+import { ExamplesSection } from "@/components/homepage/ExamplesSection";
 import { HeroSection } from "@/components/homepage/HeroSection";
 import { ProcessSection } from "@/components/homepage/ProcessSection";
-import { ProjectSection } from "@/components/homepage/ProjectSection";
+import { ProductionSection } from "@/components/homepage/ProductionSection";
 import { ServicesSection } from "@/components/homepage/ServicesSection";
 import { StudioSection } from "@/components/homepage/StudioSection";
 import { Footer } from "@/components/layout/Footer";
@@ -15,12 +15,12 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <ProcessSection />
+        <ClientRangeSection />
         <ServicesSection />
-        <ProjectSection />
-        <AboutSection />
         <StudioSection />
-        <AudienceSection />
+        <ExamplesSection />
+        <ProductionSection />
+        <ProcessSection />
         <ContactSection />
       </main>
       <Footer />
