@@ -2,56 +2,32 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow";
 
 const services = [
-  {
-    number: "01",
-    title: "Tvoriť",
-    detail: "Kompozícia / aranžmán / scénická hudba / hudobné podklady",
-  },
-  {
-    number: "02",
-    title: "Nahrať",
-    detail: "Spev / nástroje / kapely / hovorené slovo / mobilný záznam",
-  },
-  {
-    number: "03",
-    title: "Dotiahnuť",
-    detail: "Edit / mix / zvuková postprodukcia / mastering",
-  },
-  {
-    number: "04",
-    title: "Dať značke zvuk",
-    detail: "Reklamné spoty / jingle / zvučky / voiceover / audioknihy",
-  },
+  ["01", "Vytvoriť", "Pôvodná a scénická hudba, kompozícia, aranžmány, jingle, zvučky a hudobné podklady."],
+  ["02", "Nahrať", "Interpreti, kapely, herci, voiceover, audioknihy, audiohry, zbory a orchestre — v štúdiu aj mobilne."],
+  ["03", "Produkovať", "Hudobná dramaturgia, vedenie interpreta, výber hlasu, réžia hovoreného slova a kompletná realizácia spotu."],
+  ["04", "Dokončiť", "Strih, editácia, zvukový dizajn, mix, mastering a výstupy pripravené pre rádio, TV, film aj digitálne platformy."],
 ];
 
 export function ServicesSection() {
   return (
-    <section className="bg-[var(--paper)] text-[var(--ink)]" aria-labelledby="services-title">
-      <div className="mx-auto max-w-[1600px] px-5 pb-24 sm:px-8 md:pb-36 lg:px-12">
-        <div className="flex items-end justify-between border-b border-[var(--line)] pb-5">
-          <div>
-            <p className="section-label">Čo robíme</p>
-            <h2 id="services-title" className="sr-only">Služby Patt Production</h2>
-          </div>
-          <Link href="/sluzby" className="text-link hidden sm:flex">
-            Všetky služby <Arrow className="h-5 w-5" />
+    <section className="services-section" aria-labelledby="services-title">
+      <div className="services-intro shell">
+        <h2 id="services-title">Jeden partner pre celý zvukový projekt.</h2>
+        <p>
+          Do spolupráce môžeme vstúpiť v ktorejkoľvek fáze — alebo ju viesť
+          kompletne od zadania po hotový master.
+        </p>
+      </div>
+
+      <div className="service-list shell">
+        {services.map(([number, title, copy]) => (
+          <Link href="/sluzby" className="service-item" key={number}>
+            <span>{number}</span>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+            <Arrow />
           </Link>
-        </div>
-
-        <div>
-          {services.map((service) => (
-            <Link key={service.number} href="/sluzby" className="service-row">
-              <span className="service-number">{service.number}</span>
-              <span className="service-title">{service.title}</span>
-              <span className="service-detail">{service.detail}</span>
-              <Arrow className="service-arrow" />
-            </Link>
-          ))}
-        </div>
-
-        <Link href="/sluzby" className="text-link mt-7 inline-flex sm:hidden">
-          Všetky služby <Arrow className="h-5 w-5" />
-        </Link>
+        ))}
       </div>
     </section>
   );

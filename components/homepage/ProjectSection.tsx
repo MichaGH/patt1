@@ -1,45 +1,79 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arrow } from "@/components/ui/Arrow";
 
-export function ProjectSection() {
-  return (
-    <section className="project-section text-[var(--ink)]" aria-labelledby="project-title">
-      <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 md:py-28 lg:px-12 lg:py-36">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-          <div className="flex flex-col justify-between">
-            <div>
-              <p className="section-label section-label-dark">Vybraný projekt / scénická hudba</p>
-              <p className="mt-10 text-sm leading-6 text-black/55">
-                Pôvodná kompozícia
-                <br />a hudobná produkcia
-              </p>
-            </div>
-            <Link href="/portfolio" className="text-link mt-16 w-fit border-black/35">
-              Otvoriť portfólio <Arrow className="h-5 w-5" />
-            </Link>
-          </div>
+const records = [
+  ["prod-2.jpg", "Lobby", "Livin’ Large"],
+  ["prod-17.jpg", "Tweens", "Máme čas..."],
+  ["prod-15.jpg", "Senzus feat. Danny Patt", "MegaDanceMix"],
+  ["prod-9.jpg", "Juraj Vančík", "Láska je vážne chorá"],
+  ["prod-1.jpg", "Danny Patt & Peter Seller", "Revolution"],
+  ["prod-13.jpg", "Extasy", "Happy Life"],
+  ["prod-10.jpg", "Jazmín", "Lietax"],
+  ["prod-11.jpg", "Eugen Šváb", "Chcem mať viac"],
+];
 
-          <div>
-            <p className="mb-3 text-sm font-bold">MYSTERY OF THE DANCE</p>
-            <h2 id="project-title" className="project-title">
-              Hudba, ktorá drží javisko v pohybe.
-            </h2>
-            <div className="mt-12 grid gap-10 border-t border-black/30 pt-7 sm:grid-cols-2">
-              <p className="max-w-md text-base leading-7">
-                Pôvodná scénická hudba od Danna Pastuchu pre tanečné predstavenie,
-                ktoré sa uvádzalo v rôznych krajinách Európy.
-              </p>
-              <div>
-                <p className="text-[clamp(3.8rem,7vw,7.5rem)] font-black leading-[0.78] tracking-[-0.08em]">
-                  150K+
-                </p>
-                <p className="mt-4 max-w-[250px] text-sm leading-5 text-black/55">
-                  divákov podľa archívnych údajov pôvodnej stránky Patt Production
-                </p>
-              </div>
-            </div>
-          </div>
+export function ProjectSection() {
+  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+
+    media.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
+      if (!root.current || !track.current) return;
+      const getDistance = () => Math.max(0, track.current!.scrollWidth - window.innerWidth);
+
+      gsap.to(track.current, {
+        x: () => -getDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: root.current,
+          start: "top top",
+          end: () => `+=${getDistance() + window.innerWidth * 0.45}`,
+          pin: true,
+          scrub: 1.05,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+
+    return () => media.revert();
+  }, []);
+
+  return (
+    <section ref={root} className="archive-section" aria-labelledby="archive-title">
+      <div ref={track} className="archive-track">
+        <div className="archive-intro">
+          <span>Vybrané projekty / produkcia</span>
+          <h2 id="archive-title">Vybrané nahrávky z našej produkcie.</h2>
+          <p>
+            Albumy a single interpretov, na ktorých Patt Production pracovalo
+            ako producent, aranžér alebo nahrávacie štúdio.
+          </p>
+          <Link href="/referencie" className="archive-link">Celá tvorba <Arrow /></Link>
         </div>
+
+        {records.map(([image, artist, title], index) => (
+          <article className="record-card" key={image}>
+            <div className="record-image">
+              <Image src={`/archive/${image}`} alt={`${artist} — ${title}`} fill sizes="(max-width: 768px) 78vw, 520px" />
+            </div>
+            <div className="record-meta">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div><strong>{artist}</strong><p>{title}</p></div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

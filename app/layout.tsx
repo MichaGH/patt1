@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Patt Production — nahrávacie a produkčné štúdio Košice",
+    default: "Patt Production — audiotvorba a produkcia v Košiciach",
     template: "%s | Patt Production",
   },
   description:
-    "Profesionálne nahrávanie, hudobná produkcia a zvuková postprodukcia v Košiciach.",
+    "Reklamné spoty, pôvodná a scénická hudba, audioknihy, voiceover, audiohry a profesionálne nahrávanie v Košiciach.",
 };
 
 export default function RootLayout({

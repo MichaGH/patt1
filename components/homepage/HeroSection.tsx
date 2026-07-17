@@ -1,64 +1,109 @@
-import Link from "next/link";
-import { Arrow } from "@/components/ui/Arrow";
+"use client";
 
-const waveform =
-  "0,80 22,80 29,72 36,90 43,48 50,109 57,24 64,124 71,8 78,145 85,34 92,112 99,61 106,94 113,73 120,83 142,80 158,80 165,66 172,96 179,43 186,116 193,21 200,139 207,2 214,150 221,29 228,122 235,55 242,101 249,70 256,86 263,76 270,81 300,80 320,80 327,73 334,88 341,55 348,105 355,30 362,130 369,13 376,143 383,25 390,126 397,49 404,106 411,66 418,93 425,75 432,85 455,80 480,80 487,69 494,92 501,40 508,122 515,18 522,141 529,4 536,149 543,24 550,129 557,50 564,110 571,65 578,96 585,73 592,87 600,80";
+import { useLayoutEffect, useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Arrow } from "@/components/ui/Arrow";
+import { HeroMicScene } from "@/components/homepage/HeroMicScene";
+
+const capabilities = [
+  {
+    title: "Hudobná tvorba a produkcia",
+    copy: "Kompozícia, aranžmány, hudobné podklady, nahrávanie interpretov, mix a mastering.",
+    className: "callout-music",
+  },
+  {
+    title: "Reklama a zvuk značky",
+    copy: "Rádiové a televízne spoty, jingle, zvučky, podmazy, voiceover a hlasová banka.",
+    className: "callout-advertising",
+  },
+  {
+    title: "Audioknihy a audiohry",
+    copy: "Herci, rozprávači, komentáre, prezentácie, réžia hovoreného slova a postprodukcia.",
+    className: "callout-voice",
+  },
+  {
+    title: "Film, javisko a živý záznam",
+    copy: "Scénická hudba, hudobno-dramatické diela a mobilný záznam koncertov, zborov a orchestrov.",
+    className: "callout-live",
+  },
+];
 
 export function HeroSection() {
+  const root = useRef<HTMLElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const sceneProgress = useRef(0);
+
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+
+    media.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
+      if (!root.current || !pin.current) return;
+      const callouts = gsap.utils.toArray<HTMLElement>(".hero-callout", root.current);
+      const marks = gsap.utils.toArray<HTMLElement>(".story-mark", root.current);
+
+      gsap.set(callouts, { autoAlpha: 0, y: 42, scale: 0.96 });
+      gsap.set(marks, { scaleX: 0.18, opacity: 0.24, transformOrigin: "left" });
+
+      const timeline = gsap.timeline({
+        defaults: { ease: "power2.out" },
+        scrollTrigger: {
+          trigger: root.current,
+          start: "top top",
+          end: "+=280%",
+          pin: pin.current,
+          scrub: 1.1,
+          anticipatePin: 1,
+        },
+      });
+
+      timeline.to(sceneProgress, { current: 1, duration: 4, ease: "none" }, 0);
+      timeline.to(".hero-main-copy", { autoAlpha: 0.1, y: -45, scale: 0.84, transformOrigin: "left center", duration: 0.7 }, 0.55);
+
+      callouts.forEach((callout, index) => {
+        const at = 0.82 + index * 0.72;
+        timeline.to(callout, { autoAlpha: 1, y: 0, scale: 1, duration: 0.42 }, at);
+        timeline.to(marks[index], { scaleX: 1, opacity: 1, duration: 0.3 }, at);
+      });
+    });
+
+    return () => media.revert();
+  }, []);
+
   return (
-    <section className="hero-section" aria-labelledby="hero-title">
-      <div className="hero-staff" aria-hidden="true" />
-      <div className="mx-auto flex min-h-[calc(100svh-74px)] w-full max-w-[1600px] flex-col px-5 pb-5 pt-8 sm:px-8 sm:pb-8 lg:px-12 lg:pt-12">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
-          <p className="hero-kicker">
-            Profesionálne nahrávacie
-            <br />a produkčné štúdio — Košice
-          </p>
-          <div className="justify-self-start border-l border-white/25 pl-5 lg:justify-self-end">
-            <p className="max-w-[270px] text-[15px] leading-6 text-white/68">
-              Kompozícia, aranžmán, produkcia, záznam, mix a mastering pod jednou
-              strechou.
+    <section ref={root} className="story-hero" aria-labelledby="hero-title">
+      <div ref={pin} className="story-pin">
+        <div className="story-grid shell">
+          <div className="hero-main-copy">
+            <h1 id="hero-title">Produkčné a nahrávacie štúdio pre <em>celú audiotvorbu.</em></h1>
+            <p>
+              Hudba, reklamné spoty, voiceover, audioknihy, audiohry, filmová a
+              scénická tvorba aj záznam koncertov — od prvého nápadu po finálny master.
             </p>
-          </div>
-        </div>
-
-        <div className="my-auto py-10 lg:py-14">
-          <h1 id="hero-title" className="hero-title">
-            <span>Od nápadu.</span>
-            <span className="hero-title-indent">Po nahrávku.</span>
-          </h1>
-        </div>
-
-        <div className="hero-console">
-          <div className="relative min-h-[128px] overflow-hidden border-b border-white/20 md:min-h-[154px]">
-            <div className="absolute left-0 top-3 z-10 flex items-center gap-2 text-[11px] font-bold tracking-[0.13em] text-[var(--signal)]">
-              <span className="h-2 w-2 bg-[var(--signal)]" />
-              MASTER OUT
-            </div>
-            <svg
-              className="signal-wave absolute bottom-0 left-0 h-[115px] w-[200%] md:h-[140px]"
-              viewBox="0 0 1200 160"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <polyline points={waveform} transform="translate(0 0)" />
-              <polyline points={waveform} transform="translate(600 0)" />
-            </svg>
-          </div>
-
-          <div className="grid gap-5 pt-5 sm:grid-cols-[1fr_auto] sm:items-end">
-            <p className="text-xs leading-5 text-white/45">
-              SK / KE &nbsp;·&nbsp; 48°43′N 21°15′E
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/portfolio" className="button button-light">
-                Vypočuť ukážky <Arrow className="h-5 w-5" />
-              </Link>
-              <Link href="/kontakt" className="button button-signal">
-                Konzultovať projekt <Arrow className="h-5 w-5" />
-              </Link>
+            <div className="story-actions">
+              <Link href="/kontakt" className="button-red">Konzultovať projekt <Arrow /></Link>
+              <Link href="/referencie" className="story-link">Pozrieť tvorbu <Arrow /></Link>
             </div>
           </div>
+
+          <HeroMicScene progress={sceneProgress} />
+
+          <div className="hero-callouts">
+            {capabilities.map((capability, index) => (
+              <article key={capability.title} className={`hero-callout ${capability.className}`}>
+                <span>0{index + 1}</span>
+                <h2>{capability.title}</h2>
+                <p>{capability.copy}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="story-meter" aria-hidden="true">
+            {capabilities.map((capability) => <span key={capability.title} className="story-mark" />)}
+          </div>
+          <div className="scroll-cue" aria-hidden="true"><span>scroll</span><i /></div>
         </div>
       </div>
     </section>
