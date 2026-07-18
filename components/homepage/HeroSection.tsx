@@ -60,7 +60,13 @@ export function HeroSection() {
       });
 
       timeline.to(sceneProgress, { current: 1, duration: 4, ease: "none" }, 0);
-      timeline.to(".hero-main-copy", { autoAlpha: 0.1, y: -45, scale: 0.84, transformOrigin: "left center", duration: 0.7 }, 0.55);
+      timeline.to(".hero-main-copy", {
+        autoAlpha: 0,
+        y: -58,
+        scale: 0.94,
+        transformOrigin: "left center",
+        duration: 0.42,
+      }, 0.06);
 
       callouts.forEach((callout, index) => {
         const at = 0.82 + index * 0.72;

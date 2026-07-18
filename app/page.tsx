@@ -13,9 +13,9 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <ProjectSection />
         <StudioSection />
         <AboutSection />
+        <ProjectSection />
         <ProcessSection />
         <ContactSection />
       </main>
