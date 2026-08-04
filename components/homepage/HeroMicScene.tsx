@@ -23,26 +23,31 @@ function Microphone({ progress }: { progress: MutableRefObject<number> }) {
       delta,
     );
 
-    const p = smoothProgress.current;
-    const turn = THREE.MathUtils.smoothstep(p, 0.18, 0.82);
-    const scale = 1.64 + THREE.MathUtils.smoothstep(p, 0.35, 1) * 0.68;
-    const capsuleX = 0.15 + p * 0.27;
-    const capsuleY = 1.02;
-    group.current.rotation.set(-0.07 + p * 0.05, -0.38 + turn * 1.18, 0.015 - p * 0.04);
+    const p = THREE.MathUtils.clamp(smoothProgress.current, 0, 1);
+    const scale = THREE.MathUtils.lerp(1.64, 2.1, p);
+    const compositionOffset = THREE.MathUtils.lerp(0.82, 0, p);
+    const centerCorrection = THREE.MathUtils.lerp(0, 0.19, p);
+    const capsuleX = THREE.MathUtils.lerp(0.15, 0.19, p);
+    const capsuleY = THREE.MathUtils.lerp(1.02, 1.035, p);
+    group.current.rotation.set(
+      THREE.MathUtils.lerp(-0.07, -0.035, p),
+      THREE.MathUtils.lerp(-0.38, 0.22, p),
+      THREE.MathUtils.lerp(0.015, -0.01, p),
+    );
     group.current.scale.setScalar(scale);
 
     // Rotate and scale around the physical microphone capsule, not the stand.
     // This keeps the capsule locked in the camera target throughout the scroll.
     anchorOffset.copy(capsuleAnchor).multiplyScalar(scale).applyEuler(group.current.rotation);
     group.current.position.set(
-      capsuleX - anchorOffset.x,
+      capsuleX + compositionOffset - anchorOffset.x - centerCorrection,
       capsuleY - anchorOffset.y,
-      p * 0.12 - anchorOffset.z,
+      THREE.MathUtils.lerp(0, 0.07, p) - anchorOffset.z,
     );
 
-    state.camera.position.z = THREE.MathUtils.lerp(5.7, 3.75, THREE.MathUtils.smoothstep(p, 0.2, 1));
-    state.camera.position.x = THREE.MathUtils.lerp(0, 0.38, p);
-    state.camera.lookAt(capsuleX, capsuleY, p * 0.12);
+    state.camera.position.z = THREE.MathUtils.lerp(5.7, 4.2, p);
+    state.camera.position.x = THREE.MathUtils.lerp(0, 0.04, p);
+    state.camera.lookAt(capsuleX, capsuleY, THREE.MathUtils.lerp(0, 0.07, p));
   });
 
   return <primitive ref={group} object={scene} />;
@@ -61,9 +66,11 @@ function LivingSignal({ progress }: { progress: MutableRefObject<number> }) {
 
   useFrame((state) => {
     if (!signal.current) return;
-    signal.current.position.x = -((state.clock.elapsedTime * 0.36) % 1.3);
+    const p = THREE.MathUtils.clamp(progress.current, 0, 1);
+    signal.current.position.x = THREE.MathUtils.lerp(2.4, 0, p) - ((state.clock.elapsedTime * 0.36) % 1.3);
+    signal.current.scale.x = THREE.MathUtils.lerp(0.32, 1, p);
     signal.current.scale.y = 0.72 + Math.sin(state.clock.elapsedTime * 1.6) * 0.12;
-    signal.current.rotation.z = progress.current * -0.035;
+    signal.current.rotation.z = p * -0.035;
   });
 
   return (

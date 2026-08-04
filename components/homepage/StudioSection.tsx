@@ -93,8 +93,9 @@ export function StudioSection() {
         <div className="studio-equipment-act">
           <div className="equipment-stage shell">
             <div className="equipment-copy">
-              <h3>Najprv musí byť<br />záznam <em>správny.</em></h3>
+              <h3>Každý hlas a nástroj<br />si pýta <em>správny mikrofón.</em></h3>
               <p>Pre hlas, nástroj aj akustický priestor vyberieme mikrofón, ktorý zachytí presne to, čo projekt potrebuje.</p>
+              <Link href="/studio" className="studio-story-link equipment-link">Viac o našej výbave <Arrow /></Link>
             </div>
 
             <div className="microphone-field" aria-hidden="true">
@@ -116,7 +117,7 @@ export function StudioSection() {
         <div className="studio-process-act">
           <div className="process-stage shell">
             <div className="process-copy">
-              <h3>Záznam je prvý krok.<br /><em>Potom zvuk dokončíme.</em></h3>
+              <h3>Záznam je len prvý krok.<br /><em>V réžii dostane finálnu podobu.</em></h3>
               <p>Strih, čistenie, mix a mastering pre hudbu, hovorené slovo aj zvukovú produkciu.</p>
             </div>
 
@@ -139,8 +140,8 @@ export function StudioSection() {
           <div className="mobile-architecture" aria-hidden="true"><i /><i /><i /></div>
           <div className="mobile-act-copy shell">
             <span>Mobilné nahrávanie</span>
-            <h3>Vaša sála.<br />Vaša akustika.<br /><em>Naše štúdio.</em></h3>
-            <p>Koncertná sála, kostol, divadlo alebo výnimočný priestor. Prídeme s profesionálnou technológiou priamo za vami.</p>
+            <h3>Sála, kostol alebo divadlo?<br /><em>Nahráme váš projekt priamo tam.</em></h3>
+            <p>Mobilná zostava pre koncerty, orchestre, zbory a projekty, pri ktorých je akustika priestoru súčasťou výsledku.</p>
             <Link href="/studio" className="studio-story-link">Možnosti nahrávania <Arrow /></Link>
           </div>
         </div>
