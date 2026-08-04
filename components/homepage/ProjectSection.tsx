@@ -36,9 +36,9 @@ export function ProjectSection() {
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: () => `+=${getDistance() + window.innerWidth * 0.45}`,
+          end: () => `+=${getDistance() + window.innerWidth * 0.18}`,
           pin: true,
-          scrub: 1.05,
+          scrub: 0.85,
           invalidateOnRefresh: true,
           anticipatePin: 1,
         },

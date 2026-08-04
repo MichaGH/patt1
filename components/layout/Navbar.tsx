@@ -25,7 +25,23 @@ export function Navbar() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="nav-shell">
         <Link href="/" className="brand-logo" aria-label="Patt Production — domov">
-          <Image src="/patt-production-logo.png" alt="Patt Production" width={186} height={72} priority />
+          <Image
+            src="/patt-production-logo-dark.png"
+            alt="Patt Production"
+            width={186}
+            height={72}
+            className="brand-logo-dark"
+            priority
+          />
+          <Image
+            src="/patt-production-logo.png"
+            alt=""
+            width={186}
+            height={72}
+            className="brand-logo-light"
+            aria-hidden="true"
+            priority
+          />
         </Link>
         <nav className="desktop-nav" aria-label="Hlavná navigácia">
           {navItems.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}

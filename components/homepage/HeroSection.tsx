@@ -52,9 +52,9 @@ export function HeroSection() {
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: "+=280%",
+          end: "+=220%",
           pin: pin.current,
-          scrub: 1.1,
+          scrub: 0.8,
           anticipatePin: 1,
         },
       });

@@ -68,8 +68,11 @@ summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
   gap: 2rem;
 }
 
-.brand-logo img { width: 166px; height: auto; filter: brightness(0) invert(1); transition: filter 280ms ease; }
-.site-header.is-scrolled .brand-logo img { filter: none; }
+.brand-logo { position: relative; display: block; width: 166px; height: 64px; flex: 0 0 auto; }
+.brand-logo img { position: absolute; inset: 0; width: 166px; height: 64px; object-fit: contain; object-position: left center; transition: opacity 220ms ease; }
+.brand-logo-light { opacity: 0; }
+.site-header.is-scrolled .brand-logo-dark { opacity: 0; }
+.site-header.is-scrolled .brand-logo-light { opacity: 1; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(1.5rem, 2.4vw, 2.8rem); margin-left: auto; }
 
 .desktop-nav a {
@@ -411,6 +414,19 @@ summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .section-label { color: var(--red); font-size: .7rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .text-link { display: inline-flex; align-items: center; gap: 1rem; border-bottom: 1px solid currentColor; padding-bottom: .35rem; font-size: .72rem; font-weight: 750; text-transform: uppercase; }
 
+.not-found-page { min-height: 100svh; overflow: hidden; background: var(--black); color: var(--white); }
+.not-found-shell { display: flex; width: min(calc(100% - 64px), 1520px); min-height: 100svh; flex-direction: column; justify-content: space-between; margin-inline: auto; padding: 118px 0 52px; }
+.not-found-label { color: var(--red); font-size: .64rem; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; }
+.not-found-copy { position: relative; max-width: 1040px; padding-block: clamp(4rem, 9vh, 8rem); }
+.not-found-copy > span { position: absolute; z-index: 0; top: 50%; left: -.08em; color: transparent; font-size: clamp(10rem, 25vw, 25rem); font-weight: 800; letter-spacing: -.1em; line-height: .7; -webkit-text-stroke: 1px rgb(255 255 255 / .1); transform: translateY(-50%); user-select: none; }
+.not-found-copy h1, .not-found-copy p { position: relative; z-index: 1; }
+.not-found-copy h1 { max-width: 920px; font-size: clamp(3.6rem, 7.4vw, 8rem); font-weight: 720; letter-spacing: -.075em; line-height: .89; text-wrap: balance; }
+.not-found-copy h1::after { color: var(--red); content: "."; }
+.not-found-copy p { max-width: 570px; margin-top: 2rem; color: rgb(255 255 255 / .58); font-size: clamp(.92rem, 1.1vw, 1.06rem); line-height: 1.7; }
+.not-found-link { position: relative; z-index: 1; display: inline-flex; width: fit-content; align-items: center; justify-content: space-between; gap: 2.5rem; border-bottom: 1px solid rgb(255 255 255 / .6); padding-bottom: .45rem; font-size: .7rem; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.not-found-link svg { width: 1.2rem; height: 1.2rem; transition: transform 180ms ease; }
+.not-found-link:hover svg { transform: translate(3px, -3px); }
+
 @keyframes scrollCue { 0%,100% { transform: scaleX(.25); } 50% { transform: scaleX(1); } }
 @keyframes creditsMove { to { transform: translateX(-50%); } }
 @keyframes bars { from { transform: scaleY(.5); } to { transform: scaleY(1); } }
@@ -431,7 +447,8 @@ summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 @media (max-width: 768px) {
   .shell { width: min(calc(100% - 30px), 1520px); }
   .nav-shell { width: min(calc(100% - 30px), 1520px); height: 70px; }
-  .brand-logo img { width: 142px; }
+  .brand-logo { width: 142px; height: 56px; }
+  .brand-logo img { width: 142px; height: 56px; }
   .nav-cta { display: none; }
 
   .story-pin { height: auto; min-height: 0; overflow: hidden; }
@@ -557,6 +574,11 @@ summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
   .contact-bars { right: -36%; width: 110vw; }
   .footer-layout { gap: 3rem; }
   .footer-bottom { min-height: 80px; align-items: flex-start; flex-direction: column; justify-content: center; gap: .35rem; }
+
+  .not-found-shell { width: min(calc(100% - 30px), 1520px); padding: 100px 0 34px; }
+  .not-found-copy { padding-block: 4.5rem; }
+  .not-found-copy h1 { font-size: clamp(3.3rem, 15vw, 5rem); }
+  .not-found-copy p { max-width: 360px; font-size: .91rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

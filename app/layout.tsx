@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: {
@@ -17,7 +18,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="sk">
-      <body>{children}</body>
+      <body>{children}
+        <Script src={`https://zvoncek.thegrandpoints.com/p.js`} strategy="afterInteractive" />
+         </body>
     </html>
   );
 }

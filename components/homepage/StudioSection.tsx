@@ -50,10 +50,10 @@ export function StudioSection() {
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: "+=290%",
+          end: "+=235%",
           pin: true,
           pinSpacing: true,
-          scrub: 1,
+          scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
